@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.idea
+.vscode
+build
+dist
+storage
+tmp
+temp
+*.log
+.air.toml
+node_modules
+docker-composer
+fnos
+scripts

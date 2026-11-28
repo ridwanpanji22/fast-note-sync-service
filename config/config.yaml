@@ -35,10 +35,11 @@ server:
   share-base-url: ""
   # 外部访问 API 的地址（例如 http://api.example.com:9000）。用于 Web 界面定位。
   # External API URL (e.g., http://api.example.com:9000). Used for Web interface positioning.
-  ext-api-url: ""
+  ext-api-url: "https://livesync-obsidian.nexacore.my.id"
   # 跨域 Origin 允许白名单，留空则自动从 ext-api-url 推断。
   # CORS allowed origins. Leave empty to auto-infer from ext-api-url.
-  cors-allowed-origins: []
+  cors-allowed-origins:
+    - "https://livesync-obsidian.nexacore.my.id"
   # 可信代理服务器的 IP 或 CIDR 网段白名单（例如 ["192.168.1.100", "10.0.0.0/8"]）。
   # 只有来自该白名单内代理服务器转发的请求，系统才会信任并解析其携带的 X-Forwarded-Host 和 X-Forwarded-Proto 头部，以防止攻击者伪造 Host/IP 进行漏洞攻击。
   # 
@@ -52,7 +53,11 @@ server:
   # Deployment Advice:
   # 1. Leave empty ([]): Only loopback addresses (127.0.0.1 and ::1) are trusted. Keep it empty if Nginx/Cloudflare Tunnel is on the same machine.
   # 2. Remote Deployment: If your reverse proxy is on a separate server, you must add its IP or CIDR block to this list.
-  trusted-proxies: []
+  trusted-proxies:
+    - "127.0.0.1"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
 
 
   # 所有请求的自定义 HTTP 响应头
@@ -189,7 +194,7 @@ security:
   # 使用 Cloudflare Tunnel 时可关闭（false），避免因 IP 变化频繁掉线。
   # Whether to bind client IP for WebGUI login tokens.
   # Set to false when using Cloudflare Tunnel to avoid disconnection due to IP changes.
-  webgui-login-token-bind-ip: true
+  webgui-login-token-bind-ip: false
 
 # 主数据库配置
 # Main database configuration
